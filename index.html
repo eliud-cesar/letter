@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="shortcut icon" href="./amor.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una carta para ti ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+            background: linear-gradient(160deg, #2b1028, #6d2345, #b5525c);
+            background-attachment: fixed;
+            font-family: Georgia, serif;
+            overflow-x: hidden;
+        }
+        #sobre { text-align: center; color: #fff; }
+        #sobre .icono { font-size: 90px; animation: latido 1.4s infinite; }
+        button {
+            border: none;
+            border-radius: 30px;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: #fff;
+            color: #8a2846;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        #carta {
+            display: none;
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            background: #fff8ee;
+            color: #3d2a2a;
+            padding: 36px 28px;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,.4);
+            line-height: 1.8;
+        }
+        #carta h1 { color: #8a2846; margin-bottom: 20px; font-size: 1.6rem; }
+        #carta p {
+            margin-bottom: 16px;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 1s, transform 1s;
+        }
+        #carta p.visible { opacity: 1; transform: none; }
+        .firma { text-align: right; font-size: 1.3rem; color: #8a2846; }
+        #musicaBtn {
+            display: none;
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            z-index: 2;
+            padding: 10px 16px;
+        }
+        .corazon {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            animation: subir 7s linear forwards;
+        }
+        @keyframes latido { 50% { transform: scale(1.12); } }
+        @keyframes subir { to { transform: translateY(-110vh); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <audio id="musica" src="carinito.mp3" loop preload="auto"></audio>
+
+    <div id="sobre">
+        <div class="icono">💌</div>
+        <p>Tengo algo que decirte...</p>
+        <button id="abrir">Abrir carta</button>
+    </div>
+
+    <main id="carta">
+        <h1>Para ti ❤️</h1>
+        <p>Perdóname, en serio. Pasó por mi mente insistirte, o ver que llegaras sana y salva a tu casa. No lo hice, me ganó la tristeza, y cuando volví ya era tarde 😢</p>
+        <p>Yo también quería abrazarte, besarte y llenarte de amor y caricias. Te lo juro, me encantas. Llevarte era algo que de verdad quería hacer.</p>
+        <p>Siempre he pensado que lo daré todo por ti hasta que tú me digas que no. Y cuando me dijiste que no, te creí inocentemente. No senti que tenias que ponerme pruebas, porque ya de por sí me traes loco.</p>
+        <p>Me alegra mucho que hayas llegado bien. Le recé a Dios por VOS y le pido que siempre te proteja, como lo ha hecho estos 30 años a su manera.</p>
+        <p>Me enamoré tanto que lo unico que se me ocurrió fue hacerte esta carta. Es digital, pero la hice con todo mi amor. No tienes que responder nada.</p>
+        <p>Muchísimas gracias por la comida, quedé lleno y me encantaron esos chilaquiles. Mañana te regreso los trastes limpios.</p>
+        <p>Te extraño 😢</p>
+        <p class="firma">Te amo ❤️</p>
+    </main>
+
+    <button id="musicaBtn">⏸️ Música</button>
+
+    <script>
+        const musica = document.getElementById('musica');
+        const sobre = document.getElementById('sobre');
+        const carta = document.getElementById('carta');
+        const musicaBtn = document.getElementById('musicaBtn');
+
+        function actualizarBoton() {
+            musicaBtn.textContent = musica.paused ? '▶️ Música' : '⏸️ Música';
+        }
+        musica.addEventListener('play', actualizarBoton);
+        musica.addEventListener('pause', actualizarBoton);
+
+        // Intenta sonar al entrar (muchos navegadores lo bloquean)
+        musica.play().catch(() => {});
+
+        document.getElementById('abrir').addEventListener('click', () => {
+            musica.play().catch(() => {});
+            sobre.style.display = 'none';
+            carta.style.display = 'block';
+            musicaBtn.style.display = 'block';
+            actualizarBoton();
+
+            carta.querySelectorAll('p').forEach((p, i) => {
+            setTimeout(() => p.classList.add('visible'), 300 + i * 1200);
+            });
+
+            setInterval(() => {
+            const c = document.createElement('span');
+            c.className = 'corazon';
+            c.textContent = '❤️';
+            c.style.left = Math.random() * 95 + 'vw';
+            c.style.fontSize = 12 + Math.random() * 18 + 'px';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 7000);
+            }, 700);
+        });
+
+        musicaBtn.addEventListener('click', () => {
+            if (musica.paused) musica.play().catch(() => {});
+            else musica.pause();
+        });
+    </script>
+</body>
+</html>
